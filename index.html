@@ -564,7 +564,7 @@
       initials: "SN",
 
       // Small role text under the navigation
-      role: "Student / Researcher / Designer",
+      role: "Mechanical Engineering MSc Student / Researcher / Designer",
 
       // Your email address
       email: "Saed7-9@hotmail.com",
@@ -578,22 +578,22 @@
       photoUrl: "assets/images/IMG_5522.jpeg",
 
       // Short text shown on the homepage
-      summary: "I am Said Nassar Marjieh, a student, researcher, and designer based in Haifa, Israel.",
+      summary: "I am Said Nassar Marjieh, an MSc Mechanical Engineering student at the Technion with a focus on experimental fluid mechanics, heat transfer, and thoughtful engineering work.",
 
       // Small sentence shown on top of the photo area
       portraitCaption: "Student, researcher, and designer based in Haifa, Israel.",
 
       // Write 1-3 short paragraphs about yourself
       about: [
-        "MSc Mechanical Engineering student at the Technion, focused on experimental fluid mechanics and heat transfer. I work on impinging and coaxial jets using PIV to study turbulence and flow dynamics..",
-        "I’m interested in research and engineering roles where I can apply fluid dynamics and experimental analysis to real-world problems.."
+        "I am an MSc Mechanical Engineering student at the Technion, focused on experimental fluid mechanics and heat transfer. My work studies impinging and coaxial jets using PIV to better understand turbulence and flow dynamics.",
+        "I am interested in research and engineering roles where I can apply fluid dynamics, experimental analysis, and careful problem solving to real-world challenges."
       ],
 
       // Small quick facts shown in cards on the About tab
       facts: [
         { label: "Focus", value: "Research, design, and problem solving" },
-        { label: "Currently", value: "Learning, PIV Processing , Teaching" },
-        { label: "Open To", value: "Internships, Work, collaborations, and new ideas" }
+        { label: "Currently", value: "Research, PIV processing, and teaching" },
+        { label: "Open To", value: "Research roles, engineering work, collaborations, and new ideas" }
       ],
 
       // Your important links
@@ -605,12 +605,12 @@
       ],
 
       // Intro text shown above your CV items
-      cvIntro: "This is a short CV preview. Edit the items below with your real education, experience, projects, and skills.",
+      cvIntro: "A short overview of my education and research background. You can also open the full PDF CV.",
 
       // Put your PDF CV path here if you have one.
       // Recommended local file: assets/cv/my-cv.pdf
       // If this stays empty, the website will use the text CV below.
-      cvFile: "assets/cv/my-cv.pdf",
+      cvFile: "assets/cv/SaidCV-2.pdf",
 
       // CV timeline entries
       // These items are still useful because they show a short CV preview on the page.
@@ -621,7 +621,7 @@
 
       // Skills / tools / strengths shown in the CV tab
       skills: [
-        { label: "Languages", value: "MATLAB, Python,Vibe coding" },
+        { label: "Languages", value: "MATLAB, Python" },
         { label: "Tools", value: "SolidWorks, ANSYS, DaVis and PIVlab" },
         { label: "Strengths", value: "Fast learner, detail-oriented, creative thinker" }
       ]
@@ -646,8 +646,15 @@
         .join("");
     }
 
+    function isRealLink(url) {
+      if (!url) return false;
+      const trimmed = url.trim();
+      return trimmed !== "#" && trimmed !== "https://github.com/" && trimmed !== "https://www.linkedin.com/";
+    }
+
     function renderLinks(targetId, links) {
       document.getElementById(targetId).innerHTML = links
+        .filter((link) => isRealLink(link.url))
         .map((link) => `<a class="icon-link" href="${link.url}" target="_blank" rel="noreferrer">${icon}<span>${link.label}</span></a>`)
         .join("");
     }
