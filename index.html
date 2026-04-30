@@ -6,16 +6,17 @@
   <title>Personal Website</title>
   <style>
     :root {
-      --ink: #17211f;
-      --muted: #61706c;
-      --paper: #f7f2ea;
-      --surface: #fffaf3;
-      --line: rgba(23, 33, 31, 0.14);
-      --green: #2e6f5d;
-      --coral: #d96b4b;
-      --gold: #d8a441;
-      --sky: #6d9fbd;
-      --shadow: 0 24px 70px rgba(30, 43, 40, 0.16);
+      /* Main color theme. Change these if you want a different look later. */
+      --ink: #13233b;
+      --muted: #5c6f89;
+      --paper: #eef4fb;
+      --surface: #f8fbff;
+      --line: rgba(19, 35, 59, 0.14);
+      --green: #2f6fa3;
+      --coral: #4f8fc7;
+      --gold: #7ab4e3;
+      --sky: #9ecbf2;
+      --shadow: 0 24px 70px rgba(19, 35, 59, 0.16);
     }
 
     * {
@@ -32,8 +33,8 @@
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
       background:
-        linear-gradient(135deg, rgba(216, 164, 65, 0.16), transparent 32%),
-        linear-gradient(315deg, rgba(109, 159, 189, 0.2), transparent 38%),
+        linear-gradient(135deg, rgba(122, 180, 227, 0.18), transparent 32%),
+        linear-gradient(315deg, rgba(79, 143, 199, 0.18), transparent 38%),
         var(--paper);
     }
 
@@ -183,8 +184,8 @@
 
     .button:hover {
       transform: translateY(-2px);
-      background: #245b4c;
-      box-shadow: 0 18px 36px rgba(46, 111, 93, 0.3);
+      background: #245985;
+      box-shadow: 0 18px 36px rgba(47, 111, 163, 0.3);
     }
 
     .button svg,
@@ -453,10 +454,11 @@
 </head>
 <body>
   <main class="page">
+    <!-- Top navigation. You usually will not need to edit this section. -->
     <nav class="nav" aria-label="Main navigation">
       <a class="brand" href="#home" aria-label="Go to home">
         <span class="brand-mark" id="brandInitials">SN</span>
-        <span id="brandName">Your Name</span>
+        <span id="brandName">Said Nassar Marjieh</span>
       </a>
       <div class="nav-links">
         <a href="#about">About</a>
@@ -465,10 +467,11 @@
       </div>
     </nav>
 
+    <!-- Main intro area. Text here is filled automatically from the siteData object below. -->
     <section class="hero" id="home">
       <div class="intro">
         <span class="eyebrow" id="roleText">Student / Developer / Designer</span>
-        <h1>Hi, I am <span class="headline-accent" id="heroName">Your Name</span>.</h1>
+        <h1>Hi, I am <span class="headline-accent" id="heroName">Said Nassar Marjieh</span>.</h1>
         <p class="summary" id="heroSummary">
           I build thoughtful digital experiences, learn quickly, and enjoy turning ideas into useful products.
         </p>
@@ -479,6 +482,12 @@
             </svg>
             View CV
           </a>
+          <a class="button" href="#" id="openPdfCv" target="_blank" rel="noreferrer" hidden>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Open PDF CV
+          </a>
           <button class="button" type="button" id="downloadCv">
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
               <path d="M12 4v10m0 0 4-4m-4 4-4-4M4 20h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -488,15 +497,17 @@
         </div>
       </div>
 
+      <!-- Profile photo card. Replace photoUrl in siteData to show your real image. -->
       <aside class="profile-panel" aria-label="Profile photo">
         <div class="portrait" id="portrait"></div>
         <div class="profile-caption">
-          <h2 id="portraitName">Your Name</h2>
-          <p id="portraitCaption">Add your real photo and a short sentence that feels like you.</p>
+          <h2 id="portraitName">Said Nassar Marjieh</h2>
+          <p id="portraitCaption">Student, researcher, and designer based in Haifa, Israel.</p>
         </div>
       </aside>
     </section>
 
+    <!-- Tabs for About, CV, and Links. Content is also controlled from siteData below. -->
     <section class="section" aria-label="Information tabs">
       <div class="tabs" role="tablist">
         <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="about" data-tab="about">About Me</button>
@@ -532,50 +543,91 @@
       </section>
     </section>
 
+    <!-- Footer. Filled automatically from your name and email. -->
     <footer class="footer">
-      <span id="footerName">Your Name</span>
+      <span id="footerName">Said Nassar Marjieh</span>
       <span>Single-file personal website</span>
     </footer>
   </main>
 
   <script>
+    // =========================================================
+    // EDIT THIS OBJECT TO CUSTOMIZE YOUR WEBSITE
+    // Change the values below with your real information.
+    // This is the main section you need to update.
+    // =========================================================
     const siteData = {
-      name: "Your Name",
-      initials: "YN",
-      role: "Student / Developer / Designer",
-      email: "you@example.com",
-      location: "Your City, Your Country",
-      photoUrl: "",
-      summary: "I build thoughtful digital experiences, learn quickly, and enjoy turning ideas into useful products.",
-      portraitCaption: "Add your real photo and a short sentence that feels like you.",
+      // Your full name
+      name: "Said Nassar Marjieh",
+
+      // Your initials shown in the top-left square
+      initials: "SN",
+
+      // Small role text under the navigation
+      role: "Student / Researcher / Designer",
+
+      // Your email address
+      email: "Saed7-9@hotmail.com",
+
+      // Your city / country
+      location: "Haifa, Israel",
+
+      // Put your photo path here.
+      // Recommended local file: assets/images/profile.jpg
+      // You can also use profile.png or an online image link
+      photoUrl: "assets/images/IMG_5522.jpeg",
+
+      // Short text shown on the homepage
+      summary: "I am Said Nassar Marjieh, a student, researcher, and designer based in Haifa, Israel.",
+
+      // Small sentence shown on top of the photo area
+      portraitCaption: "Student, researcher, and designer based in Haifa, Israel.",
+
+      // Write 1-3 short paragraphs about yourself
       about: [
-        "Write a small introduction here. Mention what you study or do, what you enjoy building, and what makes your work personal.",
-        "You can also add a second paragraph about your goals, interests, or the kind of opportunities you are looking for."
+        "MSc Mechanical Engineering student at the Technion, focused on experimental fluid mechanics and heat transfer. I work on impinging and coaxial jets using PIV to study turbulence and flow dynamics..",
+        "I’m interested in research and engineering roles where I can apply fluid dynamics and experimental analysis to real-world problems.."
       ],
+
+      // Small quick facts shown in cards on the About tab
       facts: [
-        { label: "Focus", value: "Web development, design, and problem solving" },
-        { label: "Currently", value: "Learning, building projects, and improving my portfolio" },
-        { label: "Open To", value: "Internships, freelance projects, collaborations, and new ideas" }
+        { label: "Focus", value: "Research, design, and problem solving" },
+        { label: "Currently", value: "Learning, PIV Processing , Teaching" },
+        { label: "Open To", value: "Internships, Work, collaborations, and new ideas" }
       ],
+
+      // Your important links
       links: [
-        { label: "LinkedIn", url: "https://www.linkedin.com/" },
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/said-nassar-marjieh-b75607312" },
         { label: "GitHub", url: "https://github.com/" },
         { label: "Portfolio", url: "#" },
-        { label: "Email", url: "mailto:you@example.com" }
+        { label: "Email", url: "mailto:Saed7-9@hotmail.com" }
       ],
+
+      // Intro text shown above your CV items
       cvIntro: "This is a short CV preview. Edit the items below with your real education, experience, projects, and skills.",
+
+      // Put your PDF CV path here if you have one.
+      // Recommended local file: assets/cv/my-cv.pdf
+      // If this stays empty, the website will use the text CV below.
+      cvFile: "assets/cv/my-cv.pdf",
+
+      // CV timeline entries
+      // These items are still useful because they show a short CV preview on the page.
       cvItems: [
-        { date: "2026", title: "Personal Website", detail: "Designed and built a one-file responsive website using HTML, CSS, and JavaScript." },
-        { date: "2025", title: "Project Name", detail: "Describe a project, course, job, or achievement in one strong sentence." },
-        { date: "2024", title: "Education / Experience", detail: "Add school, university, certification, work, or volunteer experience here." }
+        { date: "2025-Now", title: "MSc Mechanical Engineering, Technion", detail: "Flow analysis and experimental research for impinging and coaxial jets." },
+        { date: "2020-2025", title: "BSc in Mechanical Engineering, Technion", detail: "Focused on mechanical design and analysis." },
       ],
+
+      // Skills / tools / strengths shown in the CV tab
       skills: [
-        { label: "Languages", value: "HTML, CSS, JavaScript" },
-        { label: "Tools", value: "GitHub, VS Code, Figma" },
+        { label: "Languages", value: "MATLAB, Python,Vibe coding" },
+        { label: "Tools", value: "SolidWorks, ANSYS, DaVis and PIVlab" },
         { label: "Strengths", value: "Fast learner, detail-oriented, creative thinker" }
       ]
     };
 
+    // Default placeholder image shown if you do not set photoUrl above.
     const fallbackPortrait = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%232e6f5d'/%3E%3Cstop offset='.48' stop-color='%236d9fbd'/%3E%3Cstop offset='1' stop-color='%23d96b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='1200' fill='%23fffaf3'/%3E%3Cpath d='M0 800c170-140 286-50 450-170 144-106 215-280 450-222v792H0z' fill='url(%23g)'/%3E%3Ccircle cx='450' cy='390' r='150' fill='%2317211f' opacity='.88'/%3E%3Cpath d='M230 980c34-214 142-330 220-330s186 116 220 330z' fill='%2317211f' opacity='.88'/%3E%3Ctext x='450' y='1120' text-anchor='middle' font-family='Arial,sans-serif' font-size='56' font-weight='700' fill='%23fffaf3'%3EAdd Your Photo%3C/text%3E%3C/svg%3E";
 
     const icon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -633,6 +685,11 @@
     }
 
     function downloadCv() {
+      if (siteData.cvFile && siteData.cvFile.trim()) {
+        window.open(siteData.cvFile, "_blank", "noreferrer");
+        return;
+      }
+
       const blob = new Blob([buildCvText()], { type: "text/plain;charset=utf-8" });
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
@@ -654,6 +711,7 @@
       });
     }
 
+    // This function takes your data above and puts it into the page automatically.
     function init() {
       document.documentElement.style.setProperty("--portrait", `url("${siteData.photoUrl || fallbackPortrait}")`);
       setText("brandInitials", siteData.initials);
@@ -679,6 +737,12 @@
         { label: "Availability", value: "Open to good conversations and opportunities" }
       ]);
 
+      if (siteData.cvFile && siteData.cvFile.trim()) {
+        const pdfButton = document.getElementById("openPdfCv");
+        pdfButton.href = siteData.cvFile;
+        pdfButton.hidden = false;
+      }
+
       document.querySelectorAll(".tab").forEach((tab) => {
         tab.addEventListener("click", () => showTab(tab.dataset.tab));
       });
@@ -698,6 +762,7 @@
       });
     }
 
+    // Start the website
     init();
   </script>
 </body>

@@ -1,0 +1,7 @@
+Put your profile photo in this folder.
+
+Recommended file name:
+profile.jpg
+
+Then make sure index.html contains:
+photoUrl: "assets/images/IMG_5522jpg",

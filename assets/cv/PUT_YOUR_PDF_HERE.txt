@@ -1,0 +1,7 @@
+Put your PDF CV file in this folder.
+
+Recommended file name:
+my-cv.pdf
+
+Then make sure index.html contains:
+cvFile: "assets/cv/SaidCV-2.pdf",

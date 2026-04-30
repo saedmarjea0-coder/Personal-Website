@@ -1,0 +1,160 @@
+PERSONAL WEBSITE SETUP GUIDE
+===========================
+
+This website is ready to use.
+You only need to do 3 things:
+
+1. Put your photo in:
+   assets/images/
+
+   Recommended file name:
+   profile.jpg
+
+   Example final path:
+   assets/images/profile.jpg
+
+2. Put your CV PDF in:
+   assets/cv/
+
+   Recommended file name:
+   my-cv.pdf
+
+   Example final path:
+   assets/cv/my-cv.pdf
+
+3. Edit your details in:
+   index.html
+
+
+WHERE TO EDIT YOUR DETAILS
+==========================
+
+Open index.html
+Scroll near the bottom
+Find this section:
+
+const siteData = {
+
+That is the MAIN section you need to edit.
+
+
+CHANGE THESE FIELDS
+===================
+
+name:
+  Put your full name
+  Example:
+  name: "Said Naser",
+
+initials:
+  Put 2 letters for the top-left logo
+  Example:
+  initials: "SN",
+
+role:
+  Put a short title about yourself
+  Example:
+  role: "Computer Science Student / Web Developer",
+
+email:
+  Put your email
+  Example:
+  email: "said@example.com",
+
+location:
+  Put your city and country
+  Example:
+  location: "Jerusalem, Israel",
+
+photoUrl:
+  If your photo is inside assets/images/profile.jpg then keep:
+  photoUrl: "assets/images/profile.jpg",
+
+  If your file has another name, change it here.
+  Example:
+  photoUrl: "assets/images/my-photo.png",
+
+summary:
+  This is the short text on the homepage under your name.
+
+portraitCaption:
+  This is the short sentence shown on the photo area.
+
+about:
+  Write 1 to 3 paragraphs about yourself.
+
+facts:
+  Small cards in the About tab.
+  You can change both label and value.
+
+links:
+  Add your real links here.
+  Examples:
+  LinkedIn
+  GitHub
+  Portfolio
+  Email
+
+  For email link use:
+  "mailto:your-email@example.com"
+
+cvIntro:
+  Small text shown above the CV section.
+
+cvFile:
+  If your PDF is saved in assets/cv/my-cv.pdf then keep:
+  cvFile: "assets/cv/my-cv.pdf",
+
+  If your PDF has another name, change it here.
+  Example:
+  cvFile: "assets/cv/Said-CV.pdf",
+
+cvItems:
+  These are the visible CV preview items on the page.
+  Put your real years, education, work, and projects here.
+
+skills:
+  Put your real skills, tools, and strengths here.
+
+
+HOW THE CV WORKS
+================
+
+If cvFile has a PDF path:
+  The website will open your real PDF CV.
+
+If cvFile is empty:
+  The website will download a text CV generated from your siteData.
+
+
+RECOMMENDED FILE NAMES
+======================
+
+Photo:
+  assets/images/profile.jpg
+
+CV PDF:
+  assets/cv/my-cv.pdf
+
+
+FINAL CHECKLIST
+===============
+
+[ ] Put your photo in assets/images/
+[ ] Put your PDF CV in assets/cv/
+[ ] Edit the siteData section in index.html
+[ ] Open index.html in your browser and test it
+
+
+IF YOU WANT
+===========
+
+Send me:
+- your full name
+- email
+- location
+- about text
+- links
+- CV details
+
+and I can fill everything for you directly.
