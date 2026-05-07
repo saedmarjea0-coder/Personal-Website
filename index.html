@@ -7,16 +7,21 @@
   <style>
     :root {
       /* Main color theme. Change these if you want a different look later. */
-      --ink: #13233b;
-      --muted: #5c6f89;
-      --paper: #eef4fb;
-      --surface: #f8fbff;
-      --line: rgba(19, 35, 59, 0.14);
-      --green: #2f6fa3;
-      --coral: #4f8fc7;
-      --gold: #7ab4e3;
-      --sky: #9ecbf2;
-      --shadow: 0 24px 70px rgba(19, 35, 59, 0.16);
+      --ink: #f4f7ff;
+      --muted: #9fb1ca;
+      --paper: #070b12;
+      --surface: rgba(10, 16, 28, 0.76);
+      --surface-strong: rgba(13, 20, 34, 0.92);
+      --line: rgba(143, 178, 226, 0.16);
+      --green: #6fc7ff;
+      --coral: #ff6f61;
+      --gold: #ffb347;
+      --sky: #79c7ff;
+      --shadow: 0 28px 80px rgba(0, 0, 0, 0.42);
+      --hot: #ff5d4d;
+      --cold: #44c2ff;
+      --steel: #161d2a;
+      --steel-soft: #0f1522;
     }
 
     * {
@@ -32,10 +37,67 @@
       min-height: 100vh;
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       color: var(--ink);
+      position: relative;
+      overflow-x: hidden;
+      color-scheme: dark;
       background:
-        linear-gradient(135deg, rgba(122, 180, 227, 0.18), transparent 32%),
-        linear-gradient(315deg, rgba(79, 143, 199, 0.18), transparent 38%),
+        radial-gradient(circle at 15% 18%, rgba(255, 93, 77, 0.18), transparent 0 22%),
+        radial-gradient(circle at 82% 14%, rgba(68, 194, 255, 0.18), transparent 0 24%),
+        radial-gradient(circle at 50% 110%, rgba(255, 179, 71, 0.08), transparent 0 26%),
         var(--paper);
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::before {
+      background:
+        radial-gradient(circle at 12% 32%, rgba(255, 93, 77, 0.2), transparent 0 18%),
+        radial-gradient(circle at 88% 38%, rgba(68, 194, 255, 0.24), transparent 0 22%),
+        repeating-linear-gradient(90deg, rgba(121, 199, 255, 0.06) 0 1px, transparent 1px 120px),
+        repeating-linear-gradient(0deg, rgba(255, 111, 97, 0.04) 0 1px, transparent 1px 120px);
+      transform-origin: center;
+      filter: blur(0.2px);
+      animation: driftGrid 24s linear infinite;
+    }
+
+    body::after {
+      background:
+        radial-gradient(ellipse at 30% 8%, rgba(255, 93, 77, 0.18), transparent 0 18%),
+        radial-gradient(ellipse at 74% 12%, rgba(68, 194, 255, 0.16), transparent 0 20%),
+        linear-gradient(110deg, transparent 20%, rgba(255, 93, 77, 0.08) 40%, transparent 52%, rgba(68, 194, 255, 0.1) 70%, transparent 78%);
+      opacity: 0.9;
+      animation: shimmerSweep 15s ease-in-out infinite;
+    }
+
+    @keyframes driftGrid {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(0, -18px, 0) scale(1.03);
+      }
+      100% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% {
+        transform: translate3d(-8%, 0, 0);
+      }
+      50% {
+        transform: translate3d(8%, 0, 0);
+      }
+      100% {
+        transform: translate3d(-8%, 0, 0);
+      }
     }
 
     a {
@@ -43,6 +105,8 @@
     }
 
     .page {
+      position: relative;
+      z-index: 1;
       width: min(1120px, calc(100% - 40px));
       margin: 0 auto;
       padding: 28px 0 42px;
@@ -54,6 +118,19 @@
       justify-content: space-between;
       gap: 16px;
       padding: 10px 0 30px;
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(255, 93, 77, 0.08), transparent 24%, transparent 76%, rgba(68, 194, 255, 0.08)),
+        rgba(8, 13, 22, 0.78);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.25);
+      padding-left: 18px;
+      padding-right: 18px;
     }
 
     .brand {
@@ -70,9 +147,9 @@
       width: 38px;
       height: 38px;
       border-radius: 8px;
-      background: var(--ink);
-      color: var(--surface);
-      box-shadow: 0 10px 24px rgba(23, 33, 31, 0.2);
+      background: linear-gradient(135deg, var(--hot), var(--cold));
+      color: #07111d;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
     }
 
     .nav-links {
@@ -88,19 +165,19 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 10px 14px;
-      background: rgba(255, 250, 243, 0.68);
+      background: rgba(18, 27, 43, 0.72);
       text-decoration: none;
       font-size: 0.93rem;
-      color: var(--muted);
+      color: #c8d6ea;
       transition: transform 180ms ease, border-color 180ms ease, color 180ms ease, background 180ms ease;
     }
 
     .nav-links a:hover,
     .ghost-button:hover {
       transform: translateY(-2px);
-      border-color: rgba(46, 111, 93, 0.45);
-      color: var(--green);
-      background: var(--surface);
+      border-color: rgba(121, 199, 255, 0.4);
+      color: white;
+      background: rgba(28, 40, 62, 0.9);
     }
 
     .hero {
@@ -109,6 +186,47 @@
       gap: 28px;
       align-items: stretch;
       min-height: 630px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 34px;
+      background:
+        linear-gradient(180deg, rgba(7, 11, 18, 0.78), rgba(8, 13, 22, 0.92)),
+        radial-gradient(circle at 18% 26%, rgba(255, 93, 77, 0.12), transparent 0 24%),
+        radial-gradient(circle at 82% 22%, rgba(68, 194, 255, 0.14), transparent 0 28%);
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      background:
+        radial-gradient(circle at 12% 36%, rgba(255, 93, 77, 0.18), transparent 0 16%),
+        radial-gradient(circle at 88% 30%, rgba(68, 194, 255, 0.18), transparent 0 18%),
+        linear-gradient(100deg, transparent 10%, rgba(255, 93, 77, 0.12) 26%, transparent 42%, rgba(68, 194, 255, 0.12) 58%, transparent 76%);
+      opacity: 0.9;
+      animation: flowShift 14s ease-in-out infinite;
+    }
+
+    .hero::after {
+      background:
+        repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 44px),
+        linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+      mix-blend-mode: screen;
+      opacity: 0.34;
+      animation: shimmerSweep 18s ease-in-out infinite;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
     }
 
     .intro {
@@ -116,6 +234,7 @@
       flex-direction: column;
       justify-content: center;
       padding: 48px 0;
+      animation: riseIn 900ms ease-out both;
     }
 
     .eyebrow {
@@ -123,7 +242,7 @@
       width: fit-content;
       align-items: center;
       gap: 9px;
-      color: var(--green);
+      color: #c6e8ff;
       font-weight: 800;
       font-size: 0.88rem;
       text-transform: uppercase;
@@ -134,7 +253,7 @@
       content: "";
       width: 34px;
       height: 2px;
-      background: var(--coral);
+      background: linear-gradient(90deg, var(--hot), var(--cold));
     }
 
     h1 {
@@ -146,13 +265,16 @@
     }
 
     .headline-accent {
-      color: var(--green);
+      background: linear-gradient(120deg, var(--hot), #ffd2b1 42%, var(--cold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .summary {
       max-width: 640px;
       margin: 0 0 28px;
-      color: var(--muted);
+      color: #d9e5f6;
       font-size: clamp(1.05rem, 2vw, 1.28rem);
       line-height: 1.65;
     }
@@ -173,19 +295,20 @@
       border: 0;
       border-radius: 8px;
       padding: 12px 18px;
-      background: var(--green);
-      color: white;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(135deg, rgba(255, 93, 77, 0.92), rgba(68, 194, 255, 0.92));
+      color: #07111d;
       font-weight: 800;
       text-decoration: none;
       cursor: pointer;
-      box-shadow: 0 14px 30px rgba(46, 111, 93, 0.26);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.28);
       transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
     }
 
     .button:hover {
       transform: translateY(-2px);
-      background: #245985;
-      box-shadow: 0 18px 36px rgba(47, 111, 163, 0.3);
+      background: linear-gradient(135deg, #ff7669, #5bd0ff);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
     }
 
     .button svg,
@@ -201,8 +324,10 @@
       min-height: 600px;
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: var(--surface);
+      background: var(--surface-strong);
       box-shadow: var(--shadow);
+      isolation: isolate;
+      animation: floatPanel 7s ease-in-out infinite;
     }
 
     .portrait {
@@ -211,7 +336,8 @@
       background-image: var(--portrait);
       background-size: cover;
       background-position: center;
-      transform: scale(1.01);
+      transform: scale(1.04);
+      animation: portraitDrift 18s ease-in-out infinite;
     }
 
     .portrait::after {
@@ -219,8 +345,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, transparent 36%, rgba(23, 33, 31, 0.8)),
-        linear-gradient(90deg, rgba(23, 33, 31, 0.16), transparent);
+        linear-gradient(180deg, transparent 28%, rgba(3, 8, 14, 0.92)),
+        linear-gradient(90deg, rgba(255, 93, 77, 0.12), transparent 35%, rgba(68, 194, 255, 0.14));
     }
 
     .profile-caption {
@@ -239,12 +365,101 @@
     .profile-caption p {
       max-width: 420px;
       margin: 0;
-      color: rgba(255, 255, 255, 0.78);
+      color: rgba(231, 240, 255, 0.82);
       line-height: 1.55;
     }
 
+    .hero-snapshot {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .snapshot-item {
+      min-height: 92px;
+      border: 1px solid rgba(121, 199, 255, 0.14);
+      border-radius: 8px;
+      padding: 14px 15px;
+      background:
+        linear-gradient(160deg, rgba(255, 93, 77, 0.08), transparent 42%, rgba(68, 194, 255, 0.08)),
+        rgba(13, 20, 34, 0.74);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      backdrop-filter: blur(8px);
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .snapshot-item:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 179, 71, 0.38);
+    }
+
+    .snapshot-label {
+      display: block;
+      margin-bottom: 8px;
+      color: #ffbfa2;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .snapshot-value {
+      display: block;
+      color: #f2f6ff;
+      line-height: 1.45;
+      font-weight: 700;
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes floatPanel {
+      0% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-6px);
+      }
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes portraitDrift {
+      0% {
+        transform: scale(1.04) translate3d(0, 0, 0);
+      }
+      50% {
+        transform: scale(1.08) translate3d(-8px, -6px, 0);
+      }
+      100% {
+        transform: scale(1.04) translate3d(0, 0, 0);
+      }
+    }
+
+    @keyframes flowShift {
+      0% {
+        transform: translate3d(-2%, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(2%, -1%, 0) scale(1.04);
+      }
+      100% {
+        transform: translate3d(-2%, 0, 0) scale(1);
+      }
+    }
+
     .section {
-      padding: 34px 0 0;
+      padding: 28px 0 0;
     }
 
     .tabs {
@@ -260,8 +475,8 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 10px 14px;
-      background: rgba(255, 250, 243, 0.72);
-      color: var(--muted);
+      background: rgba(14, 22, 36, 0.82);
+      color: #a8bdd9;
       font: inherit;
       font-weight: 800;
       cursor: pointer;
@@ -269,9 +484,9 @@
     }
 
     .tab[aria-selected="true"] {
-      background: var(--ink);
-      color: white;
-      border-color: var(--ink);
+      background: linear-gradient(135deg, rgba(255, 93, 77, 0.92), rgba(68, 194, 255, 0.92));
+      color: #07111d;
+      border-color: transparent;
     }
 
     .panel {
@@ -279,7 +494,13 @@
       grid-template-columns: minmax(0, 1fr) 320px;
       gap: 24px;
       align-items: start;
-      padding: 12px 0 24px;
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(160deg, rgba(255, 93, 77, 0.045), transparent 38%, rgba(68, 194, 255, 0.06)),
+        rgba(10, 16, 28, 0.78);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.2);
     }
 
     .panel.active {
@@ -287,7 +508,8 @@
     }
 
     .content-band {
-      border-top: 4px solid var(--green);
+      border-top: 4px solid transparent;
+      border-image: linear-gradient(90deg, var(--hot), var(--gold), var(--cold)) 1;
       padding-top: 22px;
     }
 
@@ -295,11 +517,15 @@
       margin: 0 0 12px;
       font-size: clamp(2rem, 4vw, 3.2rem);
       line-height: 1;
+      background: linear-gradient(120deg, #ffffff, #ffb08b 36%, #89d6ff 82%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .content-band p {
       margin: 0 0 14px;
-      color: var(--muted);
+      color: #cad8ec;
       line-height: 1.75;
       font-size: 1.03rem;
     }
@@ -312,7 +538,9 @@
     .fact {
       border: 1px solid var(--line);
       border-radius: 8px;
-      background: rgba(255, 250, 243, 0.75);
+      background:
+        linear-gradient(160deg, rgba(255, 93, 77, 0.06), transparent 42%, rgba(68, 194, 255, 0.07)),
+        rgba(14, 21, 36, 0.8);
       padding: 14px;
     }
 
@@ -323,7 +551,7 @@
     }
 
     .fact span {
-      color: var(--muted);
+      color: #b1c2da;
       line-height: 1.45;
     }
 
@@ -342,16 +570,16 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 10px 12px;
-      background: var(--surface);
+      background: rgba(14, 22, 36, 0.86);
       text-decoration: none;
       font-weight: 800;
-      color: var(--ink);
+      color: #eef5ff;
       transition: transform 180ms ease, border-color 180ms ease;
     }
 
     .icon-link:hover {
       transform: translateY(-2px);
-      border-color: rgba(217, 107, 75, 0.5);
+      border-color: rgba(255, 179, 71, 0.42);
     }
 
     .timeline {
@@ -364,12 +592,12 @@
       display: grid;
       grid-template-columns: 130px minmax(0, 1fr);
       gap: 18px;
-      border-top: 1px solid var(--line);
+      border-top: 1px solid rgba(143, 178, 226, 0.14);
       padding-top: 14px;
     }
 
     .timeline-item time {
-      color: var(--coral);
+      color: #ffb08b;
       font-weight: 900;
     }
 
@@ -380,8 +608,203 @@
 
     .timeline-item p {
       margin: 0;
-      color: var(--muted);
+      color: #c6d5e9;
       line-height: 1.55;
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 18px;
+      margin-top: 6px;
+    }
+
+    .project-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.8fr);
+      gap: 20px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(160deg, rgba(255, 93, 77, 0.05), transparent 38%, rgba(68, 194, 255, 0.08)),
+        rgba(12, 18, 31, 0.88);
+      padding: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.24);
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 179, 71, 0.22);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+    }
+
+    .project-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      margin-bottom: 10px;
+      color: #ffb08b;
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .project-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+      line-height: 1.15;
+    }
+
+    .project-card p {
+      margin: 0 0 14px;
+      color: #c9d7ea;
+      line-height: 1.65;
+    }
+
+    .project-role {
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .project-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #b7c8df;
+      line-height: 1.6;
+    }
+
+    .project-list li + li {
+      margin-top: 6px;
+    }
+
+    .project-visual {
+      display: grid;
+      gap: 12px;
+      align-content: start;
+    }
+
+    .project-gallery {
+      display: grid;
+      gap: 10px;
+    }
+
+    .project-image {
+      position: relative;
+      min-height: 240px;
+      border: 1px solid rgba(121, 199, 255, 0.16);
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        linear-gradient(140deg, rgba(255, 93, 77, 0.18), transparent 38%, rgba(68, 194, 255, 0.22)),
+        rgba(16, 22, 37, 0.95);
+    }
+
+    .project-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .project-image::before {
+      content: attr(data-placeholder);
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 18px;
+      color: #d0ddf0;
+      text-align: center;
+      font-weight: 700;
+      line-height: 1.5;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(255, 93, 77, 0.16), transparent 0 18%),
+        radial-gradient(circle at 80% 50%, rgba(68, 194, 255, 0.18), transparent 0 22%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.03) 0 14px, rgba(10, 16, 28, 0.82) 14px 28px);
+    }
+
+    .project-image.has-image::before {
+      display: none;
+    }
+
+    .gallery-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .gallery-nav {
+      display: flex;
+      gap: 8px;
+    }
+
+    .gallery-button {
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(18, 28, 44, 0.82);
+      color: #f2f6ff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .gallery-button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(121, 199, 255, 0.4);
+      background: rgba(26, 39, 60, 0.98);
+    }
+
+    .gallery-button:disabled {
+      opacity: 0.45;
+      cursor: default;
+      transform: none;
+    }
+
+    .gallery-button svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .gallery-status {
+      color: #b7c8df;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .empty-state {
+      border: 1px dashed rgba(121, 199, 255, 0.22);
+      border-radius: 8px;
+      padding: 18px;
+      background:
+        linear-gradient(135deg, rgba(255, 93, 77, 0.05), transparent 45%, rgba(68, 194, 255, 0.06)),
+        rgba(13, 20, 34, 0.8);
+      color: #b7c8df;
+    }
+
+    .empty-state strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--ink);
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .project-tag {
+      border: 1px solid rgba(121, 199, 255, 0.16);
+      border-radius: 999px;
+      padding: 7px 10px;
+      background: rgba(18, 28, 44, 0.78);
+      color: #edf5ff;
+      font-size: 0.88rem;
+      font-weight: 700;
     }
 
     .footer {
@@ -390,9 +813,9 @@
       gap: 12px;
       flex-wrap: wrap;
       margin-top: 24px;
-      padding-top: 20px;
+      padding: 20px 18px 0;
       border-top: 1px solid var(--line);
-      color: var(--muted);
+      color: #9eb1ca;
       font-size: 0.95rem;
     }
 
@@ -411,7 +834,8 @@
       }
 
       .hero,
-      .panel {
+      .panel,
+      .project-card {
         grid-template-columns: 1fr;
       }
 
@@ -425,6 +849,10 @@
 
       .profile-panel {
         min-height: 460px;
+      }
+
+      .hero-snapshot {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -450,6 +878,19 @@
         gap: 6px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -462,6 +903,7 @@
       </a>
       <div class="nav-links">
         <a href="#about">About</a>
+        <a href="#projects">Projects</a>
         <a href="#cv">CV</a>
         <button class="ghost-button" type="button" id="copyEmail">Copy Email</button>
       </div>
@@ -495,6 +937,20 @@
             Download CV
           </button>
         </div>
+        <div class="hero-snapshot" aria-label="Quick snapshot">
+          <div class="snapshot-item">
+            <span class="snapshot-label">Based In</span>
+            <span class="snapshot-value" id="snapshotLocation">Haifa, Israel</span>
+          </div>
+          <div class="snapshot-item">
+            <span class="snapshot-label">Main Focus</span>
+            <span class="snapshot-value" id="snapshotFocus">Experimental fluid mechanics and heat transfer</span>
+          </div>
+          <div class="snapshot-item">
+            <span class="snapshot-label">Open To</span>
+            <span class="snapshot-value" id="snapshotOpenTo">Research roles, engineering work, and collaborations</span>
+          </div>
+        </div>
       </div>
 
       <!-- Profile photo card. Replace photoUrl in siteData to show your real image. -->
@@ -511,6 +967,9 @@
     <section class="section" aria-label="Information tabs">
       <div class="tabs" role="tablist">
         <button class="tab" type="button" role="tab" aria-selected="true" aria-controls="about" data-tab="about">About Me</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="projects" data-tab="projects">Projects</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="publications" data-tab="publications">Publications</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="conferences" data-tab="conferences">Conferences</button>
         <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="cv" data-tab="cv">CV</button>
         <button class="tab" type="button" role="tab" aria-selected="false" aria-controls="contact" data-tab="contact">Links</button>
       </div>
@@ -522,6 +981,33 @@
           <div class="social-grid" id="socialLinks"></div>
         </div>
         <aside class="quick-facts" id="quickFacts"></aside>
+      </section>
+
+      <section class="panel" id="projects" role="tabpanel">
+        <div class="content-band">
+          <h2>Projects</h2>
+          <p id="projectsIntro"></p>
+          <div class="projects-grid" id="projectsGrid"></div>
+        </div>
+        <aside class="quick-facts" id="projectsFacts"></aside>
+      </section>
+
+      <section class="panel" id="publications" role="tabpanel">
+        <div class="content-band">
+          <h2>Publications</h2>
+          <p id="publicationsIntro"></p>
+          <div id="publicationsList"></div>
+        </div>
+        <aside class="quick-facts" id="publicationsFacts"></aside>
+      </section>
+
+      <section class="panel" id="conferences" role="tabpanel">
+        <div class="content-band">
+          <h2>Conferences</h2>
+          <p id="conferencesIntro"></p>
+          <div id="conferencesList"></div>
+        </div>
+        <aside class="quick-facts" id="conferencesFacts"></aside>
       </section>
 
       <section class="panel" id="cv" role="tabpanel">
@@ -604,6 +1090,74 @@
         { label: "Email", url: "mailto:Saed7-9@hotmail.com" }
       ],
 
+      // Intro text shown above your project cards
+      projectsIntro: "Selected engineering and research projects covering mechanical design, experimental setups, actuation systems, controls, and laboratory integration.",
+
+      // Project highlights shown on the Projects tab
+      projects: [
+        {
+          date: "2024-2025",
+          category: "BSc Final Project",
+          title: "5-Axis Hot Wire Foam Cutter",
+          summary: "A high-accuracy multi-axis foam cutting machine designed to meet customer requirements for controlled and precise cutting. The project combined mechanical structure design, actuation selection, engineering calculations, controls integration, and machine bring-up.",
+          role: "I led the overall structure design and the actuation system design, including engineering calculations to match the customer requirements. I also took part in controller coding, setup, integration, and making the full system work reliably.",
+          highlights: [
+            "Designed the overall machine structure and mechanical layout.",
+            "Selected and sized the actuation system based on performance requirements and calculations.",
+            "Contributed to controller code, setup, and system commissioning.",
+            "Integrated the hardware and controls so the cutter operated as a complete working machine.",
+            "Worked toward high positional accuracy and reliable cutting quality."
+          ],
+          tags: ["Mechanical Design", "Actuation", "Controls", "System Integration"],
+          gallery: [
+            { src: "assets/images/cutter-1.jpeg", alt: "5-axis hot wire foam cutter overall view" },
+            { src: "assets/images/cutter-2.jpeg", alt: "5-axis hot wire foam cutter close-up view" }
+          ]
+        },
+        {
+          date: "2025-Now",
+          category: "MSc Research Setup",
+          title: "PIV Experimental Setup Design",
+          summary: "Design and integration of the full laboratory setup for PIV measurements aimed at studying impinging and pulsating coaxial jets, understanding how pulsation changes turbulent dynamics, and ultimately exploring how heat transfer can be enhanced.",
+          role: "I designed the structural frame holding the laser, optics, and cameras, built the optical setup with mirrors and lenses, designed the airflow piping system, and operated the jet with the synchronization required for reliable PIV measurements.",
+          highlights: [
+            "Designed the support structure for the laser, optics, and camera system.",
+            "Planned and arranged the optical setup with mirrors and lenses.",
+            "Designed the airflow piping system, including filter integration, mass flow considerations, and nozzle connection.",
+            "Operated and synchronized the jet, laser, and pulsation timing for PIV measurements.",
+            "Built the setup to investigate the dynamics of impinging and pulsating coaxial jets and their effect on turbulent transport and heat transfer."
+          ],
+          tags: ["PIV", "Experimental Design", "Optics", "Flow Systems"],
+          gallery: [
+            { src: "assets/images/PIV-1.jpeg", alt: "PIV experimental setup view 1" },
+            { src: "assets/images/PIV-2.jpeg", alt: "PIV experimental setup view 2" },
+            { src: "assets/images/PIV-3.jpeg", alt: "PIV experimental setup view 3" },
+            { src: "assets/images/PIV-4.jpeg", alt: "PIV experimental setup view 4" },
+            { src: "assets/images/PIV-5.jpeg", alt: "PIV experimental setup view 5" }
+          ]
+        },
+        {
+          date: "2025-Now",
+          category: "Research Development",
+          title: "Synthetic Coaxial Jet Actuation and Hot-Wire Measurement Setup",
+          summary: "Support for the design of a new synthetic coaxial jet printing actuation system, along with the design of a separate hot-wire measurement setup used to estimate synthetic jet velocities.",
+          role: "I helped in the design of the new synthetic coaxial jet actuation mechanism and designed another hot-wire measurement setup to estimate the jet velocities and support the research process.",
+          highlights: [
+            "Supported the design of the synthetic coaxial jet printing actuation system and mechanism.",
+            "Designed a dedicated hot-wire measurement setup for velocity estimation.",
+            "Connected the experimental setup work to the broader jet research workflow."
+          ],
+          tags: ["Jet Research", "Actuation", "Hot-Wire Measurement", "Lab Development"],
+          gallery: []
+        }
+      ],
+
+      publicationsIntro: "This section is ready for future journal papers, conference papers, posters, thesis-related outputs, or technical reports.",
+      publications: [],
+
+      conferencesIntro: "This section is reserved for future conference participation, talks, posters, and presentations.",
+      conferences: [],
+
       // Intro text shown above your CV items
       cvIntro: "A short overview of my education and research background. You can also open the full PDF CV.",
 
@@ -631,9 +1185,17 @@
     const fallbackPortrait = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 1200'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%232e6f5d'/%3E%3Cstop offset='.48' stop-color='%236d9fbd'/%3E%3Cstop offset='1' stop-color='%23d96b4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='900' height='1200' fill='%23fffaf3'/%3E%3Cpath d='M0 800c170-140 286-50 450-170 144-106 215-280 450-222v792H0z' fill='url(%23g)'/%3E%3Ccircle cx='450' cy='390' r='150' fill='%2317211f' opacity='.88'/%3E%3Cpath d='M230 980c34-214 142-330 220-330s186 116 220 330z' fill='%2317211f' opacity='.88'/%3E%3Ctext x='450' y='1120' text-anchor='middle' font-family='Arial,sans-serif' font-size='56' font-weight='700' fill='%23fffaf3'%3EAdd Your Photo%3C/text%3E%3C/svg%3E";
 
     const icon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const leftArrowIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 18 9 12l6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const rightArrowIcon = '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    const projectGalleryState = {};
 
     function setText(id, value) {
       document.getElementById(id).textContent = value;
+    }
+
+    function getFactValue(label, fallback) {
+      const match = siteData.facts.find((fact) => fact.label.toLowerCase() === label.toLowerCase());
+      return match ? match.value : fallback;
     }
 
     function renderParagraphs(targetId, paragraphs) {
@@ -671,6 +1233,85 @@
           </article>
         `)
         .join("");
+    }
+
+    function renderEmptyCollection(targetId, title, message) {
+      document.getElementById(targetId).innerHTML = `
+        <div class="empty-state">
+          <strong>${title}</strong>
+          <span>${message}</span>
+        </div>
+      `;
+    }
+
+    function renderProjects(targetId, projects) {
+      document.getElementById(targetId).innerHTML = projects
+        .map((project, index) => {
+          const gallery = Array.isArray(project.gallery) ? project.gallery.filter(Boolean) : [];
+          const hasGallery = gallery.length > 0;
+          const currentIndex = Math.min(projectGalleryState[index] || 0, Math.max(gallery.length - 1, 0));
+          projectGalleryState[index] = currentIndex;
+          const currentItem = gallery[currentIndex];
+          const tags = project.tags
+            .map((tag) => `<span class="project-tag">${tag}</span>`)
+            .join("");
+          const highlights = project.highlights
+            .map((item) => `<li>${item}</li>`)
+            .join("");
+          const mediaMarkup = hasGallery
+            ? `<img src="${currentItem.src}" alt="${currentItem.alt || project.title}" loading="lazy" />`
+            : "";
+          const statusMarkup = hasGallery
+            ? `<span class="gallery-status">${currentIndex + 1} / ${gallery.length}</span>`
+            : `<span class="gallery-status">Add images or videos later</span>`;
+          const placeholderText = hasGallery
+            ? ""
+            : "Add project photos or videos later by filling the gallery array in siteData.projects.";
+
+          return `
+            <article class="project-card">
+              <div>
+                <div class="project-meta">
+                  <span>${project.date}</span>
+                  <span>${project.category}</span>
+                </div>
+                <h3>${project.title}</h3>
+                <p>${project.summary}</p>
+                <p class="project-role">My Role: ${project.role}</p>
+                <ul class="project-list">${highlights}</ul>
+              </div>
+              <div class="project-visual">
+                <div class="project-gallery">
+                  <div class="project-image ${hasGallery ? "has-image" : ""}" data-placeholder="${placeholderText}">
+                    ${mediaMarkup}
+                  </div>
+                  <div class="gallery-controls">
+                    ${statusMarkup}
+                    <div class="gallery-nav">
+                      <button class="gallery-button" type="button" data-gallery-action="prev" data-project-index="${index}" ${gallery.length <= 1 ? "disabled" : ""} aria-label="Previous project image">
+                        ${leftArrowIcon}
+                      </button>
+                      <button class="gallery-button" type="button" data-gallery-action="next" data-project-index="${index}" ${gallery.length <= 1 ? "disabled" : ""} aria-label="Next project image">
+                        ${rightArrowIcon}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+                <div class="project-tags">${tags}</div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderCollectionTimeline(targetId, items, emptyTitle, emptyMessage) {
+      if (!items.length) {
+        renderEmptyCollection(targetId, emptyTitle, emptyMessage);
+        return;
+      }
+
+      renderTimeline(targetId, items);
     }
 
     function buildCvText() {
@@ -718,6 +1359,29 @@
       });
     }
 
+    function changeProjectSlide(projectIndex, direction) {
+      const project = siteData.projects[projectIndex];
+      if (!project || !Array.isArray(project.gallery) || project.gallery.length <= 1) {
+        return;
+      }
+
+      const count = project.gallery.length;
+      const current = projectGalleryState[projectIndex] || 0;
+      projectGalleryState[projectIndex] = (current + direction + count) % count;
+      renderProjects("projectsGrid", siteData.projects);
+      attachGalleryHandlers();
+    }
+
+    function attachGalleryHandlers() {
+      document.querySelectorAll("[data-gallery-action]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const projectIndex = Number(button.dataset.projectIndex);
+          const direction = button.dataset.galleryAction === "next" ? 1 : -1;
+          changeProjectSlide(projectIndex, direction);
+        });
+      });
+    }
+
     // This function takes your data above and puts it into the page automatically.
     function init() {
       document.documentElement.style.setProperty("--portrait", `url("${siteData.photoUrl || fallbackPortrait}")`);
@@ -730,14 +1394,46 @@
       setText("portraitCaption", siteData.portraitCaption);
       setText("footerName", `${siteData.name} - ${siteData.email}`);
       setText("cvIntro", siteData.cvIntro);
+      setText("projectsIntro", siteData.projectsIntro);
       setText("contactIntro", `The fastest way to reach me is by email at ${siteData.email}. You can also find me through the links below.`);
+      setText("snapshotLocation", siteData.location);
+      setText("snapshotFocus", getFactValue("Focus", "Research and engineering"));
+      setText("snapshotOpenTo", getFactValue("Open To", "Opportunities and collaborations"));
 
       renderParagraphs("aboutText", siteData.about);
       renderFacts("quickFacts", siteData.facts);
+      renderProjects("projectsGrid", siteData.projects);
+      renderCollectionTimeline(
+        "publicationsList",
+        siteData.publications,
+        "No publications added yet",
+        "Future papers, journal articles, thesis outputs, and technical reports can be listed here."
+      );
+      renderCollectionTimeline(
+        "conferencesList",
+        siteData.conferences,
+        "No conferences added yet",
+        "Future conferences, talks, posters, and presentations can be listed here."
+      );
       renderLinks("socialLinks", siteData.links);
       renderLinks("contactLinks", siteData.links);
       renderTimeline("cvTimeline", siteData.cvItems);
       renderFacts("skillsList", siteData.skills);
+      renderFacts("projectsFacts", [
+        { label: "Project Types", value: "Mechanical systems, laboratory setups, controls, and experimental research" },
+        { label: "Core Work", value: "Design, integration, optics, actuation, synchronization, and testing" },
+        { label: "Next Upgrade", value: "Add project photos, CAD renders, videos, and measurement results" }
+      ]);
+      renderFacts("publicationsFacts", [
+        { label: "Planned For", value: "Journal papers, posters, thesis outputs, and technical reports" },
+        { label: "Status", value: "Ready to be updated when publications are available" },
+        { label: "Good Additions", value: "Title, authors, venue, date, and DOI or link" }
+      ]);
+      renderFacts("conferencesFacts", [
+        { label: "Planned For", value: "Conference papers, talks, posters, and presentations" },
+        { label: "Status", value: "Ready to be updated when conference activity is available" },
+        { label: "Good Additions", value: "Conference name, location, date, and presentation title" }
+      ]);
       renderFacts("contactFacts", [
         { label: "Email", value: siteData.email },
         { label: "Location", value: siteData.location },
@@ -753,6 +1449,7 @@
       document.querySelectorAll(".tab").forEach((tab) => {
         tab.addEventListener("click", () => showTab(tab.dataset.tab));
       });
+      attachGalleryHandlers();
 
       document.getElementById("downloadCv").addEventListener("click", downloadCv);
       document.getElementById("viewCvButton").addEventListener("click", () => showTab("cv"));
